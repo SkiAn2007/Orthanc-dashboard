@@ -35,9 +35,9 @@
   "graphTooltip": 1,
   "id": null,
   "links": [],
-  "description": "Overview stats show the last value reported in the selected range. Orthanc can timestamp metrics at the last operation, leaving gaps during idle periods.",
+  "description": "Orthanc timestamps some metrics at the last operation. Historical charts leave gaps during idle periods. Snapshot panels can look back up to seven days. Check Metrics Freshness before interpreting totals.",
   "panels": [
-    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 }, "id": 107, "title": "Archive and Logs", "type": "row" },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 0}, "id": 107, "title": "Archive and Logs", "type": "row" },
     {
       "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
       "fieldConfig": { "defaults": { "color": { "fixedColor": "blue", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "locale", "decimals": 0 }, "overrides": [] },
@@ -76,224 +76,93 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "fixedColor": "red", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "locale", "decimals": 0 }, "overrides": [] },
-      "gridPos": { "h": 5, "w": 4, "x": 16, "y": 1 }, "id": 32,
-      "description": "Last reported cumulative count in the selected time range. The counter resets on Orthanc restart.",
-      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "fieldConfig": { "defaults": {"color": {"fixedColor": "red", "mode": "fixed"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 16, "y": 1 },
+      "id": 32,
+      "description": "Last counter from this Orthanc run within seven days. Log entries can include retries and Lua messages.",
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto" },
       "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_logged_errors_count{job=\"$sources\"}", "legendFormat": "Logged Errors", "range": true, "refId": "A" }],
-      "title": "Logged Errors", "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "fixedColor": "orange", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "locale", "decimals": 0 }, "overrides": [] },
-      "gridPos": { "h": 5, "w": 4, "x": 20, "y": 1 }, "id": 33,
-      "description": "Last reported cumulative count in the selected time range. The counter resets on Orthanc restart.",
-      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
-      "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_logged_warnings_count{job=\"$sources\"}", "legendFormat": "Logged Warnings", "range": true, "refId": "A" }],
-      "title": "Logged Warnings", "type": "stat"
-    },
-    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 6 }, "id": 100, "title": "Storage Overview", "type": "row" },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "fixedColor": "blue", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "decbytes" }, "overrides": [] },
-      "gridPos": { "h": 5, "w": 4, "x": 0, "y": 7 }, "id": 1,
-      "options": { "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
-      "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_disk_size_mb{job=\"$sources\"} * 1048576", "legendFormat": "Disk", "range": true, "refId": "A" }],
-      "title": "Disk Size", "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "fixedColor": "green", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "decbytes" }, "overrides": [] },
-      "gridPos": { "h": 5, "w": 4, "x": 4, "y": 7 }, "id": 2,
-      "options": { "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
-      "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_uncompressed_size_mb{job=\"$sources\"} * 1048576", "legendFormat": "Uncompressed", "range": true, "refId": "A" }],
-      "title": "Uncompressed Size", "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "fixedColor": "orange", "mode": "fixed" }, "decimals": 2, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 0.5 }, { "color": "red", "value": 0.9 }] }, "unit": "percentunit" }, "overrides": [] },
-      "gridPos": { "h": 5, "w": 4, "x": 8, "y": 7 }, "id": 3,
-      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
-      "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_disk_size_mb{job=\"$sources\"} / orthanc_uncompressed_size_mb{job=\"$sources\"}", "legendFormat": "Ratio", "range": true, "refId": "A" }],
-      "title": "Compression Ratio (disk / uncompressed)", "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "Bps" }, "overrides": [] },
-      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 7 }, "id": 4,
-      "options": { "legend": { "calcs": ["mean", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
-      "targets": [{ "editorMode": "code", "expr": "rate(orthanc_storage_written_bytes{job=\"$sources\"}[5m])", "legendFormat": "Write", "range": true, "refId": "A" }],
-      "title": "Storage Write Rate", "type": "timeseries"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "Bps" }, "overrides": [] },
-      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 7 }, "id": 5,
-      "options": { "legend": { "calcs": ["mean", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
-      "targets": [{ "editorMode": "code", "expr": "rate(orthanc_storage_read_bytes{job=\"$sources\"}[5m])", "legendFormat": "Read", "range": true, "refId": "A" }],
-      "title": "Storage Read Rate", "type": "timeseries"
-    },
-    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 12 }, "id": 101, "title": "Cache Performance", "type": "row" },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "max": 100, "min": 0, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 60 }, { "color": "green", "value": 80 }] }, "unit": "percent" }, "overrides": [] },
-      "gridPos": { "h": 8, "w": 6, "x": 0, "y": 13 }, "id": 6,
-      "options": { "minVizHeight": 75, "minVizWidth": 75, "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "showThresholdLabels": false, "showThresholdMarkers": true },
-      "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "rate(orthanc_storage_cache_hit_count{job=\"$sources\"}[5m]) / (rate(orthanc_storage_cache_hit_count{job=\"$sources\"}[5m]) + rate(orthanc_storage_cache_miss_count{job=\"$sources\"}[5m])) * 100", "legendFormat": "Hit Rate %", "range": true, "refId": "A" }],
-      "title": "Storage Cache Hit Rate", "type": "gauge"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ops" }, "overrides": [] },
-      "gridPos": { "h": 8, "w": 10, "x": 6, "y": 13 }, "id": 7,
-      "options": { "legend": { "calcs": ["mean"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
       "targets": [
-        { "editorMode": "code", "expr": "rate(orthanc_storage_cache_hit_count{job=\"$sources\"}[5m])", "legendFormat": "Hits/s", "range": true, "refId": "A" },
-        { "editorMode": "code", "expr": "rate(orthanc_storage_cache_miss_count{job=\"$sources\"}[5m])", "legendFormat": "Misses/s", "range": true, "refId": "B" }
+        { "editorMode": "code", "expr": "(last_over_time(orthanc_logged_errors_count{job=\"$sources\"}[7d]) and ((timestamp(orthanc_logged_errors_count{job=\"$sources\"}) or max_over_time(timestamp(orthanc_logged_errors_count{job=\"$sources\"})[7d:4m])) >= (timestamp(orthanc_up_time_s{job=\"$sources\"}) - orthanc_up_time_s{job=\"$sources\"} - 2)))", "legendFormat": "Count", "instant": true, "range": false, "refId": "A" }
       ],
-      "title": "Cache Hits vs Misses", "type": "timeseries"
+      "title": "Logged Errors",
+      "type": "stat"
     },
     {
       "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "fixedColor": "purple", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] },
-      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 13 }, "id": 8,
-      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "fieldConfig": { "defaults": {"color": {"fixedColor": "orange", "mode": "fixed"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 20, "y": 1 },
+      "id": 33,
+      "description": "Last counter from this Orthanc run within seven days. Log entries can include retries and Lua messages.",
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto" },
       "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_dicom_parser_cache_count{job=\"$sources\"}", "legendFormat": "Count", "range": true, "refId": "A" }],
-      "title": "DICOM Parser Cache Items", "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "fixedColor": "purple", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "decbytes" }, "overrides": [] },
-      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 13 }, "id": 9,
-      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
-      "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_dicom_parser_cache_size_mb{job=\"$sources\"} * 1048576", "legendFormat": "Size", "range": true, "refId": "A" }],
-      "title": "DICOM Parser Cache Size", "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "fixedColor": "teal", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] },
-      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 17 }, "id": 10,
-      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
-      "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_storage_cache_count{job=\"$sources\"}", "legendFormat": "Count", "range": true, "refId": "A" }],
-      "title": "Storage Cache Items", "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "fixedColor": "teal", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "decbytes" }, "overrides": [] },
-      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 17 }, "id": 11,
-      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
-      "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_storage_cache_size_mb{job=\"$sources\"} * 1048576", "legendFormat": "Size", "range": true, "refId": "A" }],
-      "title": "Storage Cache Size", "type": "stat"
-    },
-    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 21 }, "id": 102, "title": "Storage Operation Latency", "type": "row" },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 22 }, "id": 12,
-      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
-      "targets": [{ "editorMode": "code", "expr": "max_over_time(orthanc_storage_create_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Max", "range": true, "refId": "A" }],
-      "title": "Storage Create Duration (5m max)", "type": "timeseries"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 22 }, "id": 13,
-      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
-      "targets": [{ "editorMode": "code", "expr": "max_over_time(orthanc_storage_read_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Max", "range": true, "refId": "A" }],
-      "title": "Storage Read Duration (5m max)", "type": "timeseries"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 30 }, "id": 14,
-      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
-      "targets": [{ "editorMode": "code", "expr": "max_over_time(orthanc_store_dicom_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Max", "range": true, "refId": "A" }],
-      "title": "Store DICOM Duration (5m max)", "type": "timeseries"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 30 }, "id": 15,
-      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
-      "targets": [{ "editorMode": "code", "expr": "max_over_time(orthanc_memory_trimming_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Max", "range": true, "refId": "A" }],
-      "title": "Memory Trimming Duration (5m max)", "type": "timeseries"
-    },
-    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 38 }, "id": 103, "title": "REST API", "type": "row" },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "fixedColor": "red", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 5 }, { "color": "red", "value": 20 }] }, "unit": "short" }, "overrides": [] },
-      "gridPos": { "h": 6, "w": 4, "x": 0, "y": 39 }, "id": 16,
-      "options": { "colorMode": "background", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
-      "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_rest_api_active_requests{job=\"$sources\"}", "legendFormat": "Active", "range": true, "refId": "A" }],
-      "title": "Active HTTP Requests", "type": "stat"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
-      "gridPos": { "h": 6, "w": 20, "x": 4, "y": 39 }, "id": 18,
-      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
-      "targets": [{ "editorMode": "code", "expr": "max_over_time(orthanc_rest_api_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Max", "range": true, "refId": "A" }],
-      "title": "REST API Latency (5m max)", "type": "timeseries"
-    },
-    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 45 }, "id": 104, "title": "DICOM Protocol (SCP)", "type": "row" },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
-      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 46 }, "id": 19,
-      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
       "targets": [
-        { "editorMode": "code", "expr": "max_over_time(orthanc_find_scp_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "C-FIND", "range": true, "refId": "A" },
-        { "editorMode": "code", "expr": "max_over_time(orthanc_get_scp_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "C-GET", "range": true, "refId": "B" },
-        { "editorMode": "code", "expr": "max_over_time(orthanc_move_scp_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "C-MOVE", "range": true, "refId": "C" }
+        { "editorMode": "code", "expr": "(last_over_time(orthanc_logged_warnings_count{job=\"$sources\"}[7d]) and ((timestamp(orthanc_logged_warnings_count{job=\"$sources\"}) or max_over_time(timestamp(orthanc_logged_warnings_count{job=\"$sources\"})[7d:4m])) >= (timestamp(orthanc_up_time_s{job=\"$sources\"}) - orthanc_up_time_s{job=\"$sources\"} - 2)))", "legendFormat": "Count", "instant": true, "range": false, "refId": "A" }
       ],
-      "title": "DICOM SCP Duration (5m max)", "type": "timeseries"
+      "title": "Logged Warnings",
+      "type": "stat"
     },
-    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 55 }, "id": 105, "title": "Thread Utilization", "type": "row" },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 6}, "id": 108, "title": "Jobs · All Job Types", "type": "row" },
     {
       "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "min": 0, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 2 }, { "color": "green", "value": 5 }] }, "unit": "short" }, "overrides": [] },
-      "gridPos": { "h": 8, "w": 6, "x": 0, "y": 56 }, "id": 22,
-      "options": { "minVizHeight": 75, "minVizWidth": 75, "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "showThresholdLabels": false, "showThresholdMarkers": true },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "blue"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 7 },
+      "id": 34,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value" },
       "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_available_dicom_threads{job=\"$sources\"}", "legendFormat": "DICOM Threads", "range": true, "refId": "A" }],
-      "title": "Available DICOM Threads", "type": "gauge"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "min": 0, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 2 }, { "color": "green", "value": 5 }] }, "unit": "short" }, "overrides": [] },
-      "gridPos": { "h": 8, "w": 6, "x": 6, "y": 56 }, "id": 23,
-      "options": { "minVizHeight": 75, "minVizWidth": 75, "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "showThresholdLabels": false, "showThresholdMarkers": true },
-      "pluginVersion": "12.1.1",
-      "targets": [{ "editorMode": "code", "expr": "orthanc_available_http_threads_count{job=\"$sources\"}", "legendFormat": "HTTP Threads", "range": true, "refId": "A" }],
-      "title": "Available HTTP Threads", "type": "gauge"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] },
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 56 }, "id": 24,
-      "options": { "legend": { "calcs": ["mean", "min"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
       "targets": [
-        { "editorMode": "code", "expr": "orthanc_available_dicom_threads{job=\"$sources\"}", "legendFormat": "DICOM Threads", "range": true, "refId": "A" },
-        { "editorMode": "code", "expr": "orthanc_available_http_threads_count{job=\"$sources\"}", "legendFormat": "HTTP Threads", "range": true, "refId": "B" }
+        { "editorMode": "code", "expr": "(last_over_time(orthanc_jobs_total_completed{job=\"$sources\"}[7d]) and ((timestamp(orthanc_jobs_total_completed{job=\"$sources\"}) or max_over_time(timestamp(orthanc_jobs_total_completed{job=\"$sources\"})[7d:4m])) >= (timestamp(orthanc_up_time_s{job=\"$sources\"}) - orthanc_up_time_s{job=\"$sources\"} - 2)))", "legendFormat": "Completed Attempts", "instant": true, "range": false, "refId": "A" }
       ],
-      "title": "Thread Availability Over Time", "type": "timeseries"
+      "title": "Completed Attempts",
+      "type": "stat",
+      "description": "Last counters from this Orthanc run, up to seven days back. Includes all job types. Each failed attempt counts, including retries of the same job. Missing counters are unknown."
     },
-    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 64 }, "id": 106, "title": "System Health", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "green"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 7 },
+      "id": 35,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "(last_over_time(orthanc_jobs_total_success{job=\"$sources\"}[7d]) and ((timestamp(orthanc_jobs_total_success{job=\"$sources\"}) or max_over_time(timestamp(orthanc_jobs_total_success{job=\"$sources\"})[7d:4m])) >= (timestamp(orthanc_up_time_s{job=\"$sources\"}) - orthanc_up_time_s{job=\"$sources\"} - 2)))", "legendFormat": "Successful Attempts", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Successful Attempts",
+      "type": "stat",
+      "description": "Last counters from this Orthanc run, up to seven days back. Includes all job types. Each failed attempt counts, including retries of the same job. Missing counters are unknown."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "red"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 7 },
+      "id": 36,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "(last_over_time(orthanc_jobs_total_failed{job=\"$sources\"}[7d]) and ((timestamp(orthanc_jobs_total_failed{job=\"$sources\"}) or max_over_time(timestamp(orthanc_jobs_total_failed{job=\"$sources\"})[7d:4m])) >= (timestamp(orthanc_up_time_s{job=\"$sources\"}) - orthanc_up_time_s{job=\"$sources\"} - 2)))", "legendFormat": "Failed Attempts", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Failed Attempts",
+      "type": "stat",
+      "description": "Last counters from this Orthanc run, up to seven days back. Includes all job types. Each failed attempt counts, including retries of the same job. Missing counters are unknown."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "orange"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "percentunit", "decimals": 2}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 7 },
+      "id": 37,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "(last_over_time(orthanc_jobs_total_failed{job=\"$sources\"}[7d]) and ((timestamp(orthanc_jobs_total_failed{job=\"$sources\"}) or max_over_time(timestamp(orthanc_jobs_total_failed{job=\"$sources\"})[7d:4m])) >= (timestamp(orthanc_up_time_s{job=\"$sources\"}) - orthanc_up_time_s{job=\"$sources\"} - 2))) / ((last_over_time(orthanc_jobs_total_completed{job=\"$sources\"}[7d]) and ((timestamp(orthanc_jobs_total_completed{job=\"$sources\"}) or max_over_time(timestamp(orthanc_jobs_total_completed{job=\"$sources\"})[7d:4m])) >= (timestamp(orthanc_up_time_s{job=\"$sources\"}) - orthanc_up_time_s{job=\"$sources\"} - 2))) > 0)", "legendFormat": "Failed Attempts (%)", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Failed Attempts (%)",
+      "type": "stat",
+      "description": "Last counters from this Orthanc run, up to seven days back. Includes all job types. Each failed attempt counts, including retries of the same job. Missing counters are unknown."
+    },
     {
       "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
       "fieldConfig": { "defaults": { "color": { "fixedColor": "green", "mode": "fixed" }, "decimals": 1, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "d" }, "overrides": [] },
-      "gridPos": { "h": 6, "w": 4, "x": 0, "y": 65 }, "id": 25,
+      "gridPos": { "h": 6, "w": 4, "x": 0, "y": 12 }, "id": 25,
       "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
       "pluginVersion": "12.1.1",
       "targets": [{ "editorMode": "code", "expr": "orthanc_up_time_s{job=\"$sources\"} / 86400", "legendFormat": "Uptime", "range": true, "refId": "A" }],
@@ -302,7 +171,7 @@
     {
       "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
       "fieldConfig": { "defaults": { "color": { "fixedColor": "text", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] },
-      "gridPos": { "h": 6, "w": 4, "x": 4, "y": 65 }, "id": 26,
+      "gridPos": { "h": 6, "w": 4, "x": 4, "y": 12 }, "id": 26,
       "options": { "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
       "pluginVersion": "12.1.1",
       "targets": [{ "editorMode": "code", "expr": "orthanc_last_change{job=\"$sources\"}", "legendFormat": "Change ID", "range": true, "refId": "A" }],
@@ -310,21 +179,535 @@
     },
     {
       "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
-      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" },
-        "overrides": [
-          { "matcher": { "id": "byName", "options": "Failed" }, "properties": [{ "id": "color", "value": { "fixedColor": "red", "mode": "fixed" } }] },
-          { "matcher": { "id": "byName", "options": "Pending" }, "properties": [{ "id": "color", "value": { "fixedColor": "yellow", "mode": "fixed" } }] },
-          { "matcher": { "id": "byName", "options": "Running" }, "properties": [{ "id": "color", "value": { "fixedColor": "blue", "mode": "fixed" } }] }
-        ]
-      },
-      "gridPos": { "h": 6, "w": 16, "x": 8, "y": 65 }, "id": 27,
-      "options": { "legend": { "calcs": ["mean", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "fieldConfig": { "defaults": {"color": {"mode": "palette-classic"}, "custom": {"axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": {"type": "linear"}, "showPoints": "never", "spanNulls": false, "stacking": {"group": "A", "mode": "none"}, "thresholdsStyle": {"mode": "off"}}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "short"}, "overrides": [{"matcher": {"id": "byName", "options": "Failed"}, "properties": [{"id": "color", "value": {"fixedColor": "red", "mode": "fixed"}}]}, {"matcher": {"id": "byName", "options": "Pending"}, "properties": [{"id": "color", "value": {"fixedColor": "yellow", "mode": "fixed"}}]}, {"matcher": {"id": "byName", "options": "Running"}, "properties": [{"id": "color", "value": {"fixedColor": "blue", "mode": "fixed"}}]}] },
+      "gridPos": { "h": 6, "w": 16, "x": 8, "y": 12 },
+      "id": 27,
+      "options": { "legend": {"calcs": ["mean", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "none"} },
       "targets": [
         { "editorMode": "code", "expr": "orthanc_jobs_pending{job=\"$sources\"}", "legendFormat": "Pending", "range": true, "refId": "A" },
         { "editorMode": "code", "expr": "orthanc_jobs_running{job=\"$sources\"}", "legendFormat": "Running", "range": true, "refId": "B" },
         { "editorMode": "code", "expr": "increase(orthanc_jobs_total_failed{job=\"$sources\"}[5m])", "legendFormat": "Failed", "range": true, "refId": "C" }
       ],
-      "title": "Jobs (Pending / Running / Failed per 5m)", "type": "timeseries"
+      "title": "Pending, Running and Failed Attempts (5m increase)",
+      "type": "timeseries",
+      "description": "Pending and running are gauges. The failed series estimates the increase over five minutes. Sparse timestamps can leave gaps."
+    },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 18}, "id": 109, "title": "Metrics Freshness", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "blue"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 5, "x": 0, "y": 19 },
+      "id": 38,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "scrape_samples_scraped{job=\"$sources\"}", "legendFormat": "Samples per Scrape", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Samples per Scrape",
+      "type": "stat",
+      "description": "Samples received in the latest Prometheus scrape."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "blue"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 5, "x": 5, "y": 19 },
+      "id": 39,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "count by (job, instance) ({job=\"$sources\",__name__=~\"orthanc_.*\"})", "legendFormat": "Visible Orthanc Metrics", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Visible Orthanc Metrics",
+      "type": "stat",
+      "description": "Series visible to an instant query within the Prometheus lookback window."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "purple"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "s", "decimals": 1}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 14, "x": 10, "y": 19 },
+      "id": 40,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value_and_name" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "time() - (timestamp(orthanc_up_time_s{job=\"$sources\"}) or max_over_time(timestamp(orthanc_up_time_s{job=\"$sources\"})[7d:4m]))", "legendFormat": "Uptime", "instant": true, "range": false, "refId": "A" },
+        { "editorMode": "code", "expr": "time() - (timestamp(orthanc_storage_read_bytes{job=\"$sources\"}) or max_over_time(timestamp(orthanc_storage_read_bytes{job=\"$sources\"})[7d:4m]))", "legendFormat": "Read", "instant": true, "range": false, "refId": "B" },
+        { "editorMode": "code", "expr": "time() - (timestamp(orthanc_storage_written_bytes{job=\"$sources\"}) or max_over_time(timestamp(orthanc_storage_written_bytes{job=\"$sources\"})[7d:4m]))", "legendFormat": "Write", "instant": true, "range": false, "refId": "C" },
+        { "editorMode": "code", "expr": "time() - (timestamp(orthanc_jobs_total_completed{job=\"$sources\"}) or max_over_time(timestamp(orthanc_jobs_total_completed{job=\"$sources\"})[7d:4m]))", "legendFormat": "Job", "instant": true, "range": false, "refId": "D" },
+        { "editorMode": "code", "expr": "time() - (timestamp(orthanc_logged_errors_count{job=\"$sources\"}) or max_over_time(timestamp(orthanc_logged_errors_count{job=\"$sources\"})[7d:4m]))", "legendFormat": "Error", "instant": true, "range": false, "refId": "E" }
+      ],
+      "title": "Time Since Last Sample",
+      "type": "stat",
+      "description": "Age at the end of the selected range, from the sample timestamp. Looks back seven days. An idle component can have old samples while the exporter is healthy."
+    },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 24}, "id": 100, "title": "Storage Overview", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "fixedColor": "blue", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "decbytes" }, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 0, "y": 25 }, "id": 1,
+      "options": { "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "12.1.1",
+      "targets": [{ "editorMode": "code", "expr": "orthanc_disk_size_mb{job=\"$sources\"} * 1048576", "legendFormat": "Disk", "range": true, "refId": "A" }],
+      "title": "Disk Size", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "fixedColor": "green", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "decbytes" }, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 4, "y": 25 }, "id": 2,
+      "options": { "colorMode": "value", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "12.1.1",
+      "targets": [{ "editorMode": "code", "expr": "orthanc_uncompressed_size_mb{job=\"$sources\"} * 1048576", "legendFormat": "Uncompressed", "range": true, "refId": "A" }],
+      "title": "Uncompressed Size", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "fixedColor": "orange", "mode": "fixed" }, "decimals": 2, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 0.5 }, { "color": "red", "value": 0.9 }] }, "unit": "percentunit" }, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 8, "y": 25 }, "id": 3,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "12.1.1",
+      "targets": [{ "editorMode": "code", "expr": "orthanc_disk_size_mb{job=\"$sources\"} / orthanc_uncompressed_size_mb{job=\"$sources\"}", "legendFormat": "Ratio", "range": true, "refId": "A" }],
+      "title": "Compression Ratio (disk / uncompressed)", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "Bps" }, "overrides": [] },
+      "gridPos": { "h": 5, "w": 6, "x": 12, "y": 25 }, "id": 4,
+      "options": { "legend": { "calcs": ["mean", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "targets": [{ "editorMode": "code", "expr": "rate(orthanc_storage_written_bytes{job=\"$sources\"}[5m])", "legendFormat": "Write", "range": true, "refId": "A" }],
+      "title": "Storage Write Rate", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "Bps" }, "overrides": [] },
+      "gridPos": { "h": 5, "w": 6, "x": 18, "y": 25 }, "id": 5,
+      "options": { "legend": { "calcs": ["mean", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "targets": [{ "editorMode": "code", "expr": "rate(orthanc_storage_read_bytes{job=\"$sources\"}[5m])", "legendFormat": "Read", "range": true, "refId": "A" }],
+      "title": "Storage Read Rate", "type": "timeseries"
+    },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 30}, "id": 101, "title": "Cache Performance", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "thresholds"}, "mappings": [], "max": 100, "min": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "yellow", "value": 60}, {"color": "green", "value": 80}]}, "unit": "percent"}, "overrides": [] },
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 31 },
+      "id": 6,
+      "options": { "minVizHeight": 75, "minVizWidth": 75, "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "showThresholdLabels": false, "showThresholdMarkers": true },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "rate(orthanc_storage_cache_hit_count{job=\"$sources\"}[5m]) / (rate(orthanc_storage_cache_hit_count{job=\"$sources\"}[5m]) + rate(orthanc_storage_cache_miss_count{job=\"$sources\"}[5m])) * 100", "legendFormat": "Hit Rate %", "range": true, "refId": "A" }
+      ],
+      "title": "Storage Hit Rate (5m)",
+      "type": "gauge"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "palette-classic"}, "custom": {"axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": {"type": "linear"}, "showPoints": "never", "spanNulls": false, "stacking": {"group": "A", "mode": "none"}, "thresholdsStyle": {"mode": "off"}}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "ops"}, "overrides": [] },
+      "gridPos": { "h": 7, "w": 16, "x": 8, "y": 31 },
+      "id": 7,
+      "options": { "legend": {"calcs": ["mean"], "displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "none"} },
+      "targets": [
+        { "editorMode": "code", "expr": "rate(orthanc_storage_cache_hit_count{job=\"$sources\"}[5m])", "legendFormat": "Hits/s", "range": true, "refId": "A" },
+        { "editorMode": "code", "expr": "rate(orthanc_storage_cache_miss_count{job=\"$sources\"}[5m])", "legendFormat": "Misses/s", "range": true, "refId": "B" }
+      ],
+      "title": "Storage Hits and Misses (5m)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"fixedColor": "teal", "mode": "fixed"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "short"}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 0, "y": 38 },
+      "id": 10,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_storage_cache_count{job=\"$sources\"}[7d])", "legendFormat": "Count", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Storage Cache Items",
+      "type": "stat",
+      "description": "Last sample within seven days. May predate the current Orthanc run."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"fixedColor": "teal", "mode": "fixed"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "decbytes"}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 4, "y": 38 },
+      "id": 11,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_storage_cache_size_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "Size", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Storage Cache Size",
+      "type": "stat",
+      "description": "Last sample within seven days. May predate the current Orthanc run."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"fixedColor": "purple", "mode": "fixed"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "short"}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 8, "y": 38 },
+      "id": 8,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_dicom_parser_cache_count{job=\"$sources\"}[7d])", "legendFormat": "Count", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "DICOM Parser Cache Items",
+      "type": "stat",
+      "description": "Last sample within seven days. May predate the current Orthanc run."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"fixedColor": "purple", "mode": "fixed"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "decbytes"}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 12, "y": 38 },
+      "id": 9,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "auto" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_dicom_parser_cache_size_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "Size", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "DICOM Parser Cache Size",
+      "type": "stat",
+      "description": "Last sample within seven days. May predate the current Orthanc run."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "purple"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 16, "y": 38 },
+      "id": 41,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_transcoder_cache_count{job=\"$sources\"}[7d])", "legendFormat": "Transcoder Cache Items", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Transcoder Cache Items",
+      "type": "stat",
+      "description": "Last reported value within seven days of the end of the selected range. Check Metrics Freshness for idle periods."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "purple"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "bytes", "decimals": 1}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 4, "x": 20, "y": 38 },
+      "id": 42,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_transcoder_cache_size_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "Transcoder Cache Size", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Transcoder Cache Size",
+      "type": "stat",
+      "description": "Last reported value within seven days of the end of the selected range. Check Metrics Freshness for idle periods."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "green"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 8, "x": 0, "y": 43 },
+      "id": 43,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value_and_name" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_storage_cache_hit_count{job=\"$sources\"}[7d])", "legendFormat": "Storage", "instant": true, "range": false, "refId": "A" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_dicom_parser_cache_hit_count{job=\"$sources\"}[7d])", "legendFormat": "DICOM parser", "instant": true, "range": false, "refId": "B" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_transcoder_cache_hit_count{job=\"$sources\"}[7d])", "legendFormat": "Transcoder", "instant": true, "range": false, "refId": "C" }
+      ],
+      "title": "Cache Hits",
+      "type": "stat",
+      "description": "Last reported value within seven days of the end of the selected range. Check Metrics Freshness for idle periods."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "orange"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 8, "x": 8, "y": 43 },
+      "id": 44,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value_and_name" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_storage_cache_miss_count{job=\"$sources\"}[7d])", "legendFormat": "Storage", "instant": true, "range": false, "refId": "A" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_dicom_parser_cache_miss_count{job=\"$sources\"}[7d])", "legendFormat": "DICOM parser", "instant": true, "range": false, "refId": "B" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_transcoder_cache_miss_count{job=\"$sources\"}[7d])", "legendFormat": "Transcoder", "instant": true, "range": false, "refId": "C" }
+      ],
+      "title": "Cache Misses",
+      "type": "stat",
+      "description": "Last reported value within seven days of the end of the selected range. Check Metrics Freshness for idle periods."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "blue"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "percentunit", "decimals": 2}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 8, "x": 16, "y": 43 },
+      "id": 45,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value_and_name" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_storage_cache_hit_count{job=\"$sources\"}[7d]) / ((last_over_time(orthanc_storage_cache_hit_count{job=\"$sources\"}[7d]) + last_over_time(orthanc_storage_cache_miss_count{job=\"$sources\"}[7d])) > 0)", "legendFormat": "Storage", "instant": true, "range": false, "refId": "A" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_dicom_parser_cache_hit_count{job=\"$sources\"}[7d]) / ((last_over_time(orthanc_dicom_parser_cache_hit_count{job=\"$sources\"}[7d]) + last_over_time(orthanc_dicom_parser_cache_miss_count{job=\"$sources\"}[7d])) > 0)", "legendFormat": "DICOM parser", "instant": true, "range": false, "refId": "B" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_transcoder_cache_hit_count{job=\"$sources\"}[7d]) / ((last_over_time(orthanc_transcoder_cache_hit_count{job=\"$sources\"}[7d]) + last_over_time(orthanc_transcoder_cache_miss_count{job=\"$sources\"}[7d])) > 0)", "legendFormat": "Transcoder", "instant": true, "range": false, "refId": "C" }
+      ],
+      "title": "Cache Hit Ratio",
+      "type": "stat",
+      "description": "Cumulative hits / (hits + misses) from the last reported counters within seven days. Idle caches with no requests have no ratio."
+    },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 48}, "id": 110, "title": "Memory Management · Last Reported", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "blue"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "bytes", "decimals": 1}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 8, "x": 0, "y": 49 },
+      "id": 46,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value_and_name" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_storage_memory_usage_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "Storage", "instant": true, "range": false, "refId": "A" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_dicom_parser_memory_usage_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "DICOM parser", "instant": true, "range": false, "refId": "B" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_transcoder_memory_usage_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "Transcoder", "instant": true, "range": false, "refId": "C" }
+      ],
+      "title": "Memory in Use",
+      "type": "stat",
+      "description": "Last reported value within seven days of the end of the selected range. Check Metrics Freshness for idle periods."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "orange"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "bytes", "decimals": 1}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 8, "x": 8, "y": 49 },
+      "id": 47,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value_and_name" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_storage_memory_max_usage_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "Storage", "instant": true, "range": false, "refId": "A" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_dicom_parser_memory_max_usage_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "DICOM parser", "instant": true, "range": false, "refId": "B" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_transcoder_memory_max_usage_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "Transcoder", "instant": true, "range": false, "refId": "C" }
+      ],
+      "title": "Peak Memory",
+      "type": "stat",
+      "description": "Last reported value within seven days of the end of the selected range. Check Metrics Freshness for idle periods."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "purple"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "bytes", "decimals": 1}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 8, "x": 16, "y": 49 },
+      "id": 48,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value_and_name" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_storage_memory_capacity_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "Storage", "instant": true, "range": false, "refId": "A" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_dicom_parser_memory_capacity_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "DICOM parser", "instant": true, "range": false, "refId": "B" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_transcoder_memory_capacity_mb{job=\"$sources\"}[7d]) * 1048576", "legendFormat": "Transcoder", "instant": true, "range": false, "refId": "C" }
+      ],
+      "title": "Memory Capacity",
+      "type": "stat",
+      "description": "Last reported value within seven days of the end of the selected range. Check Metrics Freshness for idle periods."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "blue"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 54 },
+      "id": 49,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value_and_name" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_storage_memory_count{job=\"$sources\"}[7d])", "legendFormat": "Storage", "instant": true, "range": false, "refId": "A" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_dicom_parser_memory_count{job=\"$sources\"}[7d])", "legendFormat": "DICOM parser", "instant": true, "range": false, "refId": "B" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_transcoder_memory_count{job=\"$sources\"}[7d])", "legendFormat": "Transcoder", "instant": true, "range": false, "refId": "C" }
+      ],
+      "title": "Objects in Memory",
+      "type": "stat",
+      "description": "Last reported value within seven days of the end of the selected range. Check Metrics Freshness for idle periods."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "palette-classic"}, "custom": {"axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": {"type": "linear"}, "showPoints": "auto", "spanNulls": false, "stacking": {"group": "A", "mode": "none"}, "thresholdsStyle": {"mode": "off"}}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "bytes"}, "overrides": [] },
+      "gridPos": { "h": 6, "w": 16, "x": 8, "y": 54 },
+      "id": 50,
+      "options": { "legend": {"calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"} },
+      "targets": [
+        { "editorMode": "code", "expr": "orthanc_storage_memory_usage_mb{job=\"$sources\"} * 1048576", "legendFormat": "Storage", "instant": false, "range": true, "refId": "A" },
+        { "editorMode": "code", "expr": "orthanc_dicom_parser_memory_usage_mb{job=\"$sources\"} * 1048576", "legendFormat": "DICOM parser", "instant": false, "range": true, "refId": "B" },
+        { "editorMode": "code", "expr": "orthanc_transcoder_memory_usage_mb{job=\"$sources\"} * 1048576", "legendFormat": "Transcoder", "instant": false, "range": true, "refId": "C" }
+      ],
+      "title": "Memory Usage Over Time",
+      "type": "timeseries",
+      "description": "Reported samples only. Idle periods can leave gaps."
+    },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 60}, "id": 102, "title": "Storage Operation Latency", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 61 }, "id": 12,
+      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "targets": [{ "editorMode": "code", "expr": "max_over_time(orthanc_storage_create_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Max", "range": true, "refId": "A" }],
+      "title": "Storage Create Duration (5m max)", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 61 }, "id": 13,
+      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "targets": [{ "editorMode": "code", "expr": "max_over_time(orthanc_storage_read_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Max", "range": true, "refId": "A" }],
+      "title": "Storage Read Duration (5m max)", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 68 }, "id": 14,
+      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "targets": [{ "editorMode": "code", "expr": "max_over_time(orthanc_store_dicom_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Max", "range": true, "refId": "A" }],
+      "title": "Store DICOM Duration (5m max)", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 68 }, "id": 15,
+      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "targets": [{ "editorMode": "code", "expr": "max_over_time(orthanc_memory_trimming_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Max", "range": true, "refId": "A" }],
+      "title": "Memory Trimming Duration (5m max)", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "palette-classic"}, "custom": {"axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": {"type": "linear"}, "showPoints": "auto", "spanNulls": false, "stacking": {"group": "A", "mode": "none"}, "thresholdsStyle": {"mode": "off"}}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "ms"}, "overrides": [] },
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 68 },
+      "id": 51,
+      "options": { "legend": {"calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"} },
+      "targets": [
+        { "editorMode": "code", "expr": "max_over_time(orthanc_storage_remove_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Remove", "instant": false, "range": true, "refId": "A" }
+      ],
+      "title": "Storage Remove Duration (5m max)",
+      "type": "timeseries",
+      "description": "Shown only when Orthanc reports file removals."
+    },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 75}, "id": 103, "title": "REST API", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "fixedColor": "red", "mode": "fixed" }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "yellow", "value": 5 }, { "color": "red", "value": 20 }] }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 6, "w": 4, "x": 0, "y": 76 }, "id": 16,
+      "options": { "colorMode": "background", "graphMode": "area", "justifyMode": "auto", "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "12.1.1",
+      "targets": [{ "editorMode": "code", "expr": "orthanc_rest_api_active_requests{job=\"$sources\"}", "legendFormat": "Active", "range": true, "refId": "A" }],
+      "title": "Active HTTP Requests", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
+      "gridPos": { "h": 6, "w": 20, "x": 4, "y": 76 }, "id": 18,
+      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "targets": [{ "editorMode": "code", "expr": "max_over_time(orthanc_rest_api_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "Max", "range": true, "refId": "A" }],
+      "title": "REST API Latency (5m max)", "type": "timeseries"
+    },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 82}, "id": 111, "title": "Database and DICOMweb", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "blue"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 6, "w": 5, "x": 0, "y": 83 },
+      "id": 52,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "orthanc_index_active_connections{job=\"$sources\"}", "legendFormat": "Active Index Connections", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Active Index Connections",
+      "type": "stat",
+      "description": "Active database index connections reported by Orthanc."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "purple"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "bytes", "decimals": 1}, "overrides": [] },
+      "gridPos": { "h": 6, "w": 6, "x": 5, "y": 83 },
+      "id": 53,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "orthanc_dicomweb_wadors_total_bytes_transferred{job=\"$sources\"}", "legendFormat": "WADO-RS Bytes Transferred", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "WADO-RS Bytes Transferred",
+      "type": "stat",
+      "description": "Cumulative bytes reported by the DICOMweb plugin."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "palette-classic"}, "custom": {"axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": {"type": "linear"}, "showPoints": "auto", "spanNulls": false, "stacking": {"group": "A", "mode": "none"}, "thresholdsStyle": {"mode": "off"}}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "suffix:MB/s"}, "overrides": [] },
+      "gridPos": { "h": 6, "w": 13, "x": 11, "y": 83 },
+      "id": 54,
+      "options": { "legend": {"calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"} },
+      "targets": [
+        { "editorMode": "code", "expr": "orthanc_dicomweb_wadors_average_bandwidth_per_call_mbytes_per_second_5m{job=\"$sources\"}", "legendFormat": "Average", "instant": false, "range": true, "refId": "A" }
+      ],
+      "title": "WADO-RS Bandwidth per Call (5m)",
+      "type": "timeseries",
+      "description": "Five-minute average per call as reported by DICOMweb. Requires the DICOMweb plugin."
+    },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 89}, "id": 104, "title": "DICOM Protocol (SCP)", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "auto", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "ms" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 90 }, "id": 19,
+      "options": { "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "targets": [
+        { "editorMode": "code", "expr": "max_over_time(orthanc_find_scp_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "C-FIND", "range": true, "refId": "A" },
+        { "editorMode": "code", "expr": "max_over_time(orthanc_get_scp_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "C-GET", "range": true, "refId": "B" },
+        { "editorMode": "code", "expr": "max_over_time(orthanc_move_scp_duration_ms{job=\"$sources\"}[5m])", "legendFormat": "C-MOVE", "range": true, "refId": "C" }
+      ],
+      "title": "DICOM SCP Duration (5m max)", "type": "timeseries"
+    },
+    { "collapsed": false, "gridPos": {"h": 1, "w": 24, "x": 0, "y": 98}, "id": 105, "title": "Thread Pools", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "thresholds"}, "mappings": [], "min": 0, "thresholds": {"mode": "absolute", "steps": [{"color": "red", "value": null}, {"color": "yellow", "value": 2}, {"color": "green", "value": 5}]}, "unit": "short"}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 5, "x": 0, "y": 99 },
+      "id": 22,
+      "options": { "minVizHeight": 75, "minVizWidth": 75, "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "showThresholdLabels": false, "showThresholdMarkers": true },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_available_dicom_threads{job=\"$sources\"}[7d])", "legendFormat": "DICOM Threads", "instant": true, "range": false, "refId": "A" }
+      ],
+      "title": "Available DICOM Threads",
+      "type": "gauge",
+      "description": "Last sample within seven days. May predate the current Orthanc run."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [], "min": 0, "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "yellow", "value": 2 }, { "color": "green", "value": 5 }] }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 5, "w": 5, "x": 5, "y": 99 }, "id": 23,
+      "options": { "minVizHeight": 75, "minVizWidth": 75, "orientation": "auto", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "showThresholdLabels": false, "showThresholdMarkers": true },
+      "pluginVersion": "12.1.1",
+      "targets": [{ "editorMode": "code", "expr": "orthanc_available_http_threads_count{job=\"$sources\"}", "legendFormat": "HTTP Threads", "range": true, "refId": "A" }],
+      "title": "Available HTTP Threads", "type": "gauge"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "fixed", "fixedColor": "blue"}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "locale", "decimals": 0}, "overrides": [] },
+      "gridPos": { "h": 5, "w": 14, "x": 10, "y": 99 },
+      "id": 55,
+      "options": { "colorMode": "value", "graphMode": "none", "justifyMode": "auto", "orientation": "auto", "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false}, "textMode": "value_and_name" },
+      "pluginVersion": "12.1.1",
+      "targets": [
+        { "editorMode": "code", "expr": "last_over_time(orthanc_storage_available_threads{job=\"$sources\"}[7d])", "legendFormat": "Storage", "instant": true, "range": false, "refId": "A" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_dicom_parser_available_threads{job=\"$sources\"}[7d])", "legendFormat": "DICOM parser", "instant": true, "range": false, "refId": "B" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_transcoder_available_threads{job=\"$sources\"}[7d])", "legendFormat": "Transcoder", "instant": true, "range": false, "refId": "C" },
+        { "editorMode": "code", "expr": "last_over_time(orthanc_sequential_reader_available_threads{job=\"$sources\"}[7d])", "legendFormat": "Sequential reader", "instant": true, "range": false, "refId": "D" }
+      ],
+      "title": "Available Workers",
+      "type": "stat",
+      "description": "Last reported value within seven days of the end of the selected range. Check Metrics Freshness for idle periods."
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 10, "gradientMode": "none", "hideFrom": { "legend": false, "tooltip": false, "viz": false }, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": { "type": "linear" }, "showPoints": "never", "spanNulls": false, "stacking": { "group": "A", "mode": "none" }, "thresholdsStyle": { "mode": "off" } }, "mappings": [], "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 12, "x": 0, "y": 104 }, "id": 24,
+      "options": { "legend": { "calcs": ["mean", "min"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "none" } },
+      "targets": [
+        { "editorMode": "code", "expr": "orthanc_available_dicom_threads{job=\"$sources\"}", "legendFormat": "DICOM Threads", "range": true, "refId": "A" },
+        { "editorMode": "code", "expr": "orthanc_available_http_threads_count{job=\"$sources\"}", "legendFormat": "HTTP Threads", "range": true, "refId": "B" }
+      ],
+      "title": "Thread Availability Over Time", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "fieldConfig": { "defaults": {"color": {"mode": "palette-classic"}, "custom": {"axisBorderShow": false, "axisCenteredZero": false, "axisColorMode": "text", "axisLabel": "", "axisPlacement": "auto", "drawStyle": "line", "fillOpacity": 5, "gradientMode": "none", "hideFrom": {"legend": false, "tooltip": false, "viz": false}, "lineInterpolation": "linear", "lineWidth": 1, "pointSize": 5, "scaleDistribution": {"type": "linear"}, "showPoints": "auto", "spanNulls": false, "stacking": {"group": "A", "mode": "none"}, "thresholdsStyle": {"mode": "off"}}, "mappings": [], "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}, "unit": "short"}, "overrides": [] },
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 104 },
+      "id": 56,
+      "options": { "legend": {"calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true}, "tooltip": {"mode": "multi", "sort": "desc"} },
+      "targets": [
+        { "editorMode": "code", "expr": "orthanc_storage_available_threads{job=\"$sources\"}", "legendFormat": "Storage", "instant": false, "range": true, "refId": "A" },
+        { "editorMode": "code", "expr": "orthanc_dicom_parser_available_threads{job=\"$sources\"}", "legendFormat": "DICOM parser", "instant": false, "range": true, "refId": "B" },
+        { "editorMode": "code", "expr": "orthanc_transcoder_available_threads{job=\"$sources\"}", "legendFormat": "Transcoder", "instant": false, "range": true, "refId": "C" },
+        { "editorMode": "code", "expr": "orthanc_sequential_reader_available_threads{job=\"$sources\"}", "legendFormat": "Sequential reader", "instant": false, "range": true, "refId": "D" }
+      ],
+      "title": "Worker Availability Over Time",
+      "type": "timeseries",
+      "description": "Reported samples only. Gaps can indicate idle workers."
     }
   ],
   "refresh": "1m",
@@ -355,6 +738,6 @@
   "timezone": "browser",
   "title": "Orthanc — Full Monitoring v2.0",
   "uid": "orthanc-full-v2",
-  "version": 2,
+  "version": 3,
   "weekStart": ""
 }
